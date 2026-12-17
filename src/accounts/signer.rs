@@ -225,14 +225,13 @@ fn skip_json_value(bytes: &[u8], i: &mut usize) -> Result<(), AccountError> {
 fn base64url(input: &[u8]) -> alloc::string::String {
     const ALPHABET: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
     let mut output = alloc::string::String::new();
-    let mut chunks = input.chunks_exact(3);
-    for chunk in &mut chunks {
+    let (chunks, rest) = input.as_chunks::<3>();
+    for chunk in chunks {
         output.push(ALPHABET[(chunk[0] >> 2) as usize] as char);
         output.push(ALPHABET[(((chunk[0] & 3) << 4) | (chunk[1] >> 4)) as usize] as char);
         output.push(ALPHABET[(((chunk[1] & 15) << 2) | (chunk[2] >> 6)) as usize] as char);
         output.push(ALPHABET[(chunk[2] & 63) as usize] as char);
     }
-    let rest = chunks.remainder();
     if rest.len() == 1 {
         output.push(ALPHABET[(rest[0] >> 2) as usize] as char);
         output.push(ALPHABET[((rest[0] & 3) << 4) as usize] as char);
