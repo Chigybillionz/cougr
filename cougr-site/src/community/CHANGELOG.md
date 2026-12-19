@@ -4,6 +4,7 @@
 
 ### Changed
 
+- **Breaking for Beta accounts users.** `IntentProof` now carries `authenticator_data` and `client_data_json`, and `IntentProof::secp256r1` now takes `env: &Env`. Update struct literals and call sites accordingly.
 - **Breaking for Beta accounts users.** The `SignedIntent` action hash now binds
   the account and target contract and encodes symbols by content. Recompute and
   re-sign outstanding intents using the new [byte layout](../reference/ACCOUNT_KERNEL.md#signed-intent-schema).
@@ -14,6 +15,7 @@
 
 ### Added
 
+- **WebAuthn passkey assertion verification in `cougr_core::accounts`** - `IntentProofKind::WebAuthn`, `IntentProof::webauthn`, on-chain WebAuthn assertion checks in `Secp256r1PasskeySigner`, and new `AccountError` variants (`WebAuthnInputTooLarge`, `InvalidWebAuthnData`, `WebAuthnChallengeMismatch`, `WebAuthnTypeMismatch`, `UserPresenceRequired`).
 - **Fallible systems in `cougr_core`** - new public API so a system can
   return a typed error instead of panicking: `SystemError`,
   `FallibleSystem`, `FallibleContextSystem`, `FallibleWorldSystem`,
